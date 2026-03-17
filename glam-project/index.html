@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLAM | High Fashion Female Editorial</title>
+    <!-- Iconos y Tipografía -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,700;1,400&family=Inter:wght@200;300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #000000;
+            --accent: #d4af37; /* Dorado de lujo */
+            --gray: #f2f2f2;
+            --glass: rgba(255, 255, 255, 0.88);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* --- SECCIÓN PORTADA --- */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(255,255,255,0.2), rgba(255,255,255,0.2)), 
+                        url('https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1976&auto=format&fit=crop'); /* Imagen de pasarela */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .logo-main {
+            font-family: 'Bodoni Moda', serif;
+            font-size: clamp(4rem, 18vw, 12rem);
+            font-weight: 700;
+            letter-spacing: -5px;
+            line-height: 0.8;
+            color: var(--text);
+            mix-blend-mode: exclusion; /* Efecto visual moderno */
+        }
+
+        .tagline {
+            font-size: 0.75rem;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            margin-top: 20px;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* --- GRID EDITORIAL --- */
+        .editorial-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 100vh;
+            border-top: 1px solid #eee;
+        }
+
+        .image-viewer {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            background: var(--gray);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .image-viewer img {
+            width: 100%;
+            height: 50%; /* Dos imágenes apiladas a la izquierda */
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .image-viewer img:hover {
+            transform: scale(1.05);
+        }
+
+        .content-panel {
+            padding: 12% 15%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: white;
+        }
+
+        .title-reveal {
+            font-family: 'Bodoni Moda', serif;
+            font-size: 3.5rem;
+            line-height: 1;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        /* --- VENTANA CHATBOT (GLAM CONCIERGE) --- */
+        #chat-trigger {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 70px;
+            height: 70px;
+            background: var(--text);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 2000;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 1.5rem;
+        }
+
+        #chat-trigger:hover { transform: scale(1.1); background: var(--accent); }
+
+        #chat-window {
+            position: fixed;
+            bottom: 120px;
+            right: 40px;
+            width: 450px;
+            height: 75vh;
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 35px;
+            display: none;
+            flex-direction: column;
+            z-index: 2000;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.12);
+            overflow: hidden;
+            animation: slideIn 0.5s ease;
+        }
+
+        .chat-header {
+            padding: 25px 35px;
+            background: var(--text);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header .brand { font-family: 'Bodoni Moda', serif; font-size: 1.3rem; letter-spacing: 2px; }
+
+        .chat-messages {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background: rgba(255,255,255,0.4);
+        }
+
+        .msg { padding: 15px 22px; border-radius: 25px; max-width: 85%; font-size: 0.95rem; line-height: 1.5; }
+        .bot { background: white; color: #333; align-self: flex-start; border-bottom-left-radius: 4px; box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+        .user { background: var(--text); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+
+        .chat-input-area {
+            padding: 25px 35px;
+            background: white;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .send-btn {
+            background: var(--text);
+            color: white;
+            width: 55px;
+            height: 55px;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .send-btn:hover { background: var(--accent); transform: translateY(-3px); }
+
+        #loading-bar { padding: 0 35px 15px; font-size: 0.7rem; color: var(--accent); display: none; font-weight: 700; letter-spacing: 1px; }
+
+        @keyframes slideIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 900px) {
+            .editorial-grid { grid-template-columns: 1fr; }
+            .image-viewer { height: 50vh; position: relative; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 class="logo-main">GLAM</h1>
+    <div class="tagline">Womenswear & Editorial Intelligence</div>
+</header>
+
+<section class="editorial-grid">
+    <div class="image-viewer">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070" alt="High Fashion Model">
+        <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2070" alt="Luxury Clothing">
+    </div>
+    <div class="content-panel">
+        <span style="font-size: 0.7rem; letter-spacing: 5px; color: var(--accent); font-weight: 800; margin-bottom: 20px;">LA CIENCIA DEL TALLAJE</span>
+        <h2 class="title-reveal">La Silueta Femenina:<br>Arquitectura de Lujo</h2>
+        <p style="color: #666; line-height: 2; margin-bottom: 40px; font-weight: 300;">
+            Desde el revolucionario *Little Black Dress* de Chanel hasta la ingeniería moderna de **Zara y Uniqlo**. 
+            Nuestra IA experta en moda femenina analiza el "Ajuste Perfecto" para cada ocasión.
+        </p>
+        <button onclick="toggleChat()" style="background: black; color: white; padding: 18px 45px; border: none; cursor: pointer; letter-spacing: 3px; font-size: 0.7rem; font-weight: 700;">INICIAR CONSULTA TÉCNICA</button>
+    </div>
+</section>
+
+<!-- BOTÓN FLOTANTE (Shirt Icon) -->
+<div id="chat-trigger" onclick="toggleChat()">
+    <i class="fa-solid fa-shirt"></i>
+</div>
+
+<!-- VENTANA DEL CHATBOT -->
+<div id="chat-window">
+    <div class="chat-header">
+        <div class="brand">GLAM Concierge</div>
+        <i class="fa-solid fa-xmark" onclick="toggleChat()" style="cursor: pointer; opacity: 0.6;"></i>
+    </div>
+    
+    <div class="chat-messages" id="chat-msgs">
+        <div class="msg bot">Bonjour. Soy tu consultora de GLAM. Conozco la arquitectura de marcas como **Dior, Chanel, Zara y Uniqlo**. ¿Qué duda técnica de estilo tienes hoy?</div>
+    </div>
+    
+    <div id="loading-bar">
+        <i class="fa-solid fa-circle-notch fa-spin"></i> GROQ ANALIZANDO SILUETA...
+    </div>
+
+    <div class="chat-input-area">
+        <input type="text" id="chat-in" placeholder="Pregunta sobre cortes, vestidos o tallas..." onkeypress="if(event.key==='Enter') callGroq()">
+        <button class="send-btn" onclick="callGroq()" title="Enviar con estilo">
+            <i class="fa-solid fa-hanger"></i> <!-- Icono de Gancho -->
+        </button>
+    </div>
+</div>
+
+<script>
+    const API_KEY = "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";
+    const API_URL = "https://api.groq.com/openai/v1/chat/completions";
+
+    // Base de conocimiento RAG integrada
+    const KNOWLEDGE_BASE = `
+    CONOCIMIENTO EXPERTO DE GLAM:
+    1. Ajuste Perfecto: Diferencia entre una prenda que "te queda" y una que "te define" (arquitectura textil).
+    2. Alta Costura Femenina (Chanel, Dior): El "Little Black Dress" (Chanel) revolucionó el negro. El "New Look" (Dior) definió la silueta de avispa.
+    3. Fast Fashion Femenino (Zara): Estandarización global de tendencias de pasarela.
+    4. Ingeniería Uniqlo: Su fuerte es el ajuste de bajos y cortes minimalistas funcionales.
+    5. Streetwear: El largo oversized en mujeres es una declaración de empoderamiento, no una falla de talla.
+    6. Importancia: Sostenibilidad, Identidad y Comodidad Psicológica.
+    `;
+
+    function toggleChat() {
+        const win = document.getElementById('chat-window');
+        win.style.display = (win.style.display === 'flex') ? 'none' : 'flex';
+        if(win.style.display === 'flex') document.getElementById('chat-in').focus();
+    }
+
+    async function callGroq() {
+        const input = document.getElementById('chat-in');
+        const userText = input.value.trim();
+        if (!userText) return;
+
+        addMsg(userText, 'user');
+        input.value = '';
+        
+        const loader = document.getElementById('loading-bar');
+        loader.style.display = 'block';
+
+        try {
+            const response = await fetch(API_URL, {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${API_KEY}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    model: "llama-3.3-70b-versatile",
+                    messages: [
+                        { 
+                            role: "system", 
+                            content: `Eres la consultora experta de moda de GLAM. Tu conocimiento se basa en: ${KNOWLEDGE_BASE}. Responde de forma lujosa, breve y técnica.` 
+                        },
+                        { role: "user", content: userText }
+                    ],
+                    temperature: 0.5
+                })
+            });
+
+            const data = await response.json();
+            const botReply = data.choices[0].message.content;
+            addMsg(botReply, 'bot');
+
+        } catch (error) {
+            addMsg("Conexión interrumpida en el atelier. Inténtalo de nuevo.", 'bot');
+        } finally {
+            loader.style.display = 'none';
+        }
+    }
+
+    function addMsg(txt, side) {
+        const div = document.createElement('div');
+        div.className = `msg ${side}`;
+        div.innerText = txt;
+        const box = document.getElementById('chat-msgs');
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+    }
+</script>
+
+</body>
+</html>
